@@ -1,2 +1,2 @@
-FREE_AUTO_TEXT = "Авто Бесплатно"
-DURATION_FREE_TEXT = "В пути 0 мин."
+FREE_COST_TEXT = "Авто Бесплатно"
+FREE_DURATION_TEXT = "В пути 0 мин."
