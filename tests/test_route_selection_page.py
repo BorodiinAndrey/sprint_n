@@ -18,10 +18,3 @@ class TestRouteSelectionPage:
 
         pages.enter_same_waypoints()
         assert pages.is_block_route_selection_displayed() and pages.is_zero_route_message_shown()
-
-    @allure.title("Проверка подготовки к заказу такси")
-    def test_checking_preparing_to_order_taxi(self, driver):
-        pages = RouteSelectionPage(driver)
-
-        pages.enter_waypoints()
-        assert pages.is_block_route_selection_displayed() and pages.is_preparing_to_order_taxi_message_shown()

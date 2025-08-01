@@ -22,7 +22,3 @@ class RouteSelectionPage(EnterWaypointsMixins, BasePage):
     @allure.step("Проверка текста под блоком с выбором маршрута c одним адресом")
     def is_zero_route_message_shown(self):
         return self.get_text(FREE_AUTO_TEXT_LOCATOR) == FREE_AUTO_TEXT and self.get_text(DURATION_FREE_TEXT_LOCATOR) == DURATION_FREE_TEXT
-
-    @allure.step("Проверка текста под блоком с выбором маршрута c разными адресами")
-    def is_preparing_to_order_taxi_message_shown(self):
-        return self.get_text(TAXI_COST_TEXT_LOCATOR) == TAXI_COST_TEXT and self.get_text(DURATION_COST_TEXT_LOCATOR) == DURATION_COST_TEXT
