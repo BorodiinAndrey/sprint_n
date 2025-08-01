@@ -1,6 +1,6 @@
 import allure
+from data.base_data import FROM_FIELD, TO_FIELD
 from page.base_page import BasePage
-from data.route_drawing_page_data import FROM_FIELD, TO_FIELD
 from locators.enter_waypoints_mixins_locators import FROM_FIELD_LOCATOR, TO_FIELD_LOCATOR
 
 

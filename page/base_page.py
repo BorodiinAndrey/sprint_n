@@ -28,3 +28,8 @@ class BasePage:
     def check_displaying_of_elements(self, locator, index):
         elements = self.wait.until(EC.visibility_of_all_elements_located(locator))
         return elements[index].is_displayed()
+
+    @allure.step("Получение текста")
+    def get_text(self, locator):
+        element = self.wait.until(EC.visibility_of_element_located(locator))
+        return element.text
