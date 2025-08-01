@@ -20,6 +20,11 @@ class BasePage:
         element.send_keys(text)
 
     @allure.step("Проверка отображения элемента")
+    def check_displaying_of_element(self, locator):
+        element = self.wait.until(EC.visibility_of_element_located(locator))
+        return element.is_displayed()
+
+    @allure.step("Проверка отображения элементов из списка")
     def check_displaying_of_elements(self, locator, index):
         elements = self.wait.until(EC.visibility_of_all_elements_located(locator))
         return elements[index].is_displayed()

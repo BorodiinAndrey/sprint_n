@@ -1,15 +1,10 @@
 import allure
-from data.route_drawing_page_data import FROM_FIELD, TO_FIELD
-from locators.route_drawing_page_locators import FROM_FIELD_LOCATOR, TO_FIELD_LOCATOR, WAYPOINT_LOCATOR
+from locators.route_drawing_page_locators import WAYPOINT_LOCATOR
 from page.base_page import BasePage
+from page.mixins.enter_waypoints import EnterWaypointsMixins
 
 
-class RouteDrawingPage(BasePage):
-
-    @allure.step("Ввод точек маршрута")
-    def enter_waypoints(self):
-        self.enter_text(FROM_FIELD_LOCATOR, FROM_FIELD)
-        self.enter_text(TO_FIELD_LOCATOR, TO_FIELD)
+class RouteDrawingPage(EnterWaypointsMixins, BasePage):
 
     @allure.step("Проверка отображения точки маршрута 'Откуда'")
     def is_waypoint_from_displayed(self):
