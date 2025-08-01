@@ -1,0 +1,25 @@
+import allure
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
+
+
+class BasePage:
+
+    def __init__(self, driver, timeout=5):
+        self.driver = driver
+        self.wait = WebDriverWait(driver, timeout=timeout)
+
+    @allure.step("Клик на элемент")
+    def click_element(self, locator):
+        element = self.wait.until(EC.element_to_be_clickable(locator))
+        element.click()
+
+    @allure.step("Ввести текст в поле")
+    def enter_text(self, locator, text):
+        element = self.wait.until(EC.visibility_of_element_located(locator))
+        element.send_keys(text)
+
+    @allure.step("Проверка отображения элемента")
+    def check_displaying_of_elements(self, locator, index):
+        elements = self.wait.until(EC.visibility_of_all_elements_located(locator))
+        return elements[index].is_displayed()
