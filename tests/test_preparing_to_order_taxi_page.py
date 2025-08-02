@@ -19,3 +19,17 @@ class TestPreparingToOrderTaxiPage:
 
         pages.enter_waypoints()
         assert not pages.is_your_tab_activ_and_movement_types_activ()
+
+    @allure.title("Проверка, что кнопка 'Вызвать такси' активна в тарифе 'Быстрый'")
+    def test_checking_call_taxi_button_active(self, driver):
+        pages = PreparingToOrderTaxiPage(driver)
+
+        pages.enter_waypoints()
+        assert pages.is_call_taxi_button_active()
+
+    @allure.title("Проверка, что кнопка 'Забронировать' активна в тарифе 'Свой'")
+    def test_checking_book_button_active(self, driver):
+        pages = PreparingToOrderTaxiPage(driver)
+
+        pages.enter_waypoints()
+        assert pages.is_book_button_active()

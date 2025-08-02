@@ -34,7 +34,7 @@ class BasePage:
         element = self.wait.until(EC.visibility_of_element_located(locator))
         return element.text
 
-    @allure.step("Ожидание появления элемента")
+    @allure.step("Ожидание появления списка элементов")
     def wait_for_elements(self, locator):
         return self.wait.until(EC.visibility_of_all_elements_located(locator))
 
