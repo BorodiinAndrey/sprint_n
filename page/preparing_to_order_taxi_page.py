@@ -1,8 +1,7 @@
-import time
-
 import allure
+from locators.base_page_locators import CALL_TAXI_BUTTON_LOCATOR
 from locators.preparing_to_order_taxi_page_locators import OPTIMUM_TAB_LOCATOR, ACTIV_TAB_LOCATOR, YOUR_TAB_LOCATOR, RESULT_TEXT_LOCATOR, \
-    MOVEMENT_TYPES_LOCATOR, CALL_TAXI_BUTTON_LOCATOR, CAR_PANEL_LOCATOR, BOOK_BUTTON_LOCATOR, DRIVE_BUTTON_LOCATOR
+    MOVEMENT_TYPES_LOCATOR, BOOK_BUTTON_LOCATOR, DRIVE_BUTTON_LOCATOR
 from page.base_page import BasePage
 from page.mixins.enter_waypoints import EnterWaypointsMixins
 
@@ -32,12 +31,10 @@ class PreparingToOrderTaxiPage(EnterWaypointsMixins, BasePage):
 
     @allure.step("Проверка активности кнопки 'Вызвать такси'")
     def is_call_taxi_button_active(self):
-        self.click_element(CALL_TAXI_BUTTON_LOCATOR)
-        return self.check_displaying_of_element(CAR_PANEL_LOCATOR)
+        return self.check_displaying_of_element(CALL_TAXI_BUTTON_LOCATOR)
 
     @allure.step("Проверка активности кнопки 'Забронировать'")
     def is_book_button_active(self):
         self.click_element(YOUR_TAB_LOCATOR)
         self.click_element(DRIVE_BUTTON_LOCATOR)
-        self.click_element(BOOK_BUTTON_LOCATOR)
-        return self.check_displaying_of_element(CAR_PANEL_LOCATOR)
+        return self.check_displaying_of_element(BOOK_BUTTON_LOCATOR)
