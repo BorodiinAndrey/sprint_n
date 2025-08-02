@@ -1,8 +1,8 @@
 import allure
 from data.base_data import FROM_FIELD
 from data.route_selection_page_data import FREE_COST_TEXT, FREE_DURATION_TEXT
+from locators.base_page_locators import FROM_FIELD_LOCATOR, TO_FIELD_LOCATOR
 from locators.route_selection_page_locators import BLOCK_ROUTE_SELECTION_LOCATOR, FREE_COST_TEXT_LOCATOR, FREE_DURATION_TEXT_LOCATOR
-from locators.enter_waypoints_mixins_locators import FROM_FIELD_LOCATOR, TO_FIELD_LOCATOR
 from page.base_page import BasePage
 from page.mixins.enter_waypoints import EnterWaypointsMixins
 
