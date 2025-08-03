@@ -1,7 +1,6 @@
 import pytest
-from locators.order_taxi_page_locators import SLEEPY_TARIFF_LOCATOR, VACATION_TARIFF_LOCATOR, TALKACTIVE_TARIFF_LOCATOR, COMFORTING_TARIFF_LOCATOR, \
-    GLOSSY_TARIFF_LOCATOR, ORDER_REQUIREMENTS_LOCATOR, COMMENT_TO_DRIVER_FIELD_LOCATOR, PAYMENT_METHOD_FIELD_LOCATOR, PHONE_FIELD_LOCATOR, \
-    TITLE_WAITING_WINDOW, TIMER_WAITING_WINDOW, CANCEL_BUTTON_WAITING_WINDOW, DETAILS_BUTTON_WAITING_WINDOW
+
+from locators.order_taxi_page_locators import TariffDescriptionLocators, FieldsUnderTariffLocators, WaitingWindowLocators, OrderWindowLocators
 
 TARIFF_NAMES_TEXT = ["Рабочий", "Сонный", "Отпускной", "Разговорчивый", "Утешительный", "Глянцевый"]
 WORK_TARIFF_DESCRIPTION = "Для деловых особ, которых отвлекают"
@@ -14,30 +13,39 @@ GLOSSY_TARIFF_DESCRIPTION = "Если нужно блистать"
 TARIFF_DESCRIPTION_PARAMS = [
     (None, WORK_TARIFF_DESCRIPTION),
     pytest.param(
-        SLEEPY_TARIFF_LOCATOR,
+        TariffDescriptionLocators.SLEEPY_TARIFF_LOCATOR,
         SLEEPY_TARIFF_DESCRIPTION,
         marks=pytest.mark.xfail(reason="Баг: описание «Сонный» не соответствует ТЗ"),
     ),
-    (VACATION_TARIFF_LOCATOR, VACATION_TARIFF_DESCRIPTION),
+    (TariffDescriptionLocators.VACATION_TARIFF_LOCATOR, VACATION_TARIFF_DESCRIPTION),
     pytest.param(
-        TALKACTIVE_TARIFF_LOCATOR,
+        TariffDescriptionLocators.TALKACTIVE_TARIFF_LOCATOR,
         TALKACTIVE_TARIFF_DESCRIPTION,
         marks=pytest.mark.xfail(reason="Баг: описание «Разговорчивый» не соответствует ТЗ"),
     ),
-    (COMFORTING_TARIFF_LOCATOR, COMFORTING_TARIFF_DESCRIPTION),
-    (GLOSSY_TARIFF_LOCATOR , GLOSSY_TARIFF_DESCRIPTION)
+    (TariffDescriptionLocators.COMFORTING_TARIFF_LOCATOR, COMFORTING_TARIFF_DESCRIPTION),
+    (TariffDescriptionLocators.GLOSSY_TARIFF_LOCATOR , GLOSSY_TARIFF_DESCRIPTION)
 ]
 
 FIELD_PARAMS = [
-    PHONE_FIELD_LOCATOR,
-    PAYMENT_METHOD_FIELD_LOCATOR,
-    COMMENT_TO_DRIVER_FIELD_LOCATOR,
-    ORDER_REQUIREMENTS_LOCATOR
+    FieldsUnderTariffLocators.PHONE_FIELD_LOCATOR,
+    FieldsUnderTariffLocators.PAYMENT_METHOD_FIELD_LOCATOR,
+    FieldsUnderTariffLocators.COMMENT_TO_DRIVER_FIELD_LOCATOR,
+    FieldsUnderTariffLocators.ORDER_REQUIREMENTS_LOCATOR
 ]
 
 WAITING_WINDOW_PARAMS = [
-    TITLE_WAITING_WINDOW,
-    TIMER_WAITING_WINDOW,
-    CANCEL_BUTTON_WAITING_WINDOW,
-    DETAILS_BUTTON_WAITING_WINDOW
+    WaitingWindowLocators.TITLE_WAITING_WINDOW_LOCATOR,
+    WaitingWindowLocators.TIMER_WAITING_WINDOW_LOCATOR,
+    WaitingWindowLocators.CANCEL_BUTTON_WAITING_WINDOW_LOCATOR,
+    WaitingWindowLocators.DETAILS_BUTTON_WAITING_WINDOW_LOCATOR
+]
+
+ORDER_WINDOW_PARAMS = [
+    OrderWindowLocators.TITLE_ORDER_WINDOW_LOCATOR,
+    OrderWindowLocators.NUMBER_LOCATOR,
+    OrderWindowLocators.CAR_PICTURE_LOCATOR,
+    OrderWindowLocators.RATING_DRIVER_LOCATOR,
+    OrderWindowLocators.AVATAR_DRIVER_LOCATOR,
+    OrderWindowLocators.DRIVER_NAME_LOCATOR
 ]
