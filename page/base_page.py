@@ -5,7 +5,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 
 class BasePage:
 
-    def __init__(self, driver, timeout=60):
+    def __init__(self, driver, timeout=40):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout=timeout)
 
@@ -45,3 +45,7 @@ class BasePage:
     @allure.step("Ожидание появления текста в элементе")
     def wait_for_element_text(self, locator, text):
         return self.wait.until(EC.text_to_be_present_in_element(locator, text))
+
+    @allure.step("Ожидание отсутствия элемента")
+    def wait_not_for_element(self, locator):
+        return self.wait.until_not(EC.visibility_of_element_located(locator))

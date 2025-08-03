@@ -26,9 +26,8 @@ class FieldsUnderTariffLocators:
 class WaitingWindowLocators:
     TITLE_WAITING_WINDOW_LOCATOR = [By.XPATH, "//div[text()='Поиск машины']"]
     TIMER_WAITING_WINDOW_LOCATOR = [By.XPATH, "//div[@class='order-header-time']"]
-    CANCEL_BUTTON_WAITING_WINDOW_LOCATOR = [By.XPATH, "//button[@class='order-button']//img[@src='/static/media/plus.d25b8941.svg']"]
-    DETAILS_BUTTON_WAITING_WINDOW_LOCATOR = [By.XPATH, "//button[@class='order-button']//img[@src='/static/media/burger.7f0605c2.svg']"]
-    TIMER_LOCATOR = [By.XPATH, "//div[@class='order-header-time']"]
+    CANCEL_BUTTON_LOCATOR = [By.XPATH, "//button[@class='order-button']//img[@src='/static/media/plus.d25b8941.svg']"]
+    DETAILS_BUTTON_LOCATOR = [By.XPATH, "//button[@class='order-button']//img[@src='/static/media/burger.7f0605c2.svg']"]
 
 class OrderWindowLocators:
     TITLE_ORDER_WINDOW_LOCATOR = [By.XPATH, "//div[@class='order-header-title']"]
@@ -37,3 +36,10 @@ class OrderWindowLocators:
     RATING_DRIVER_LOCATOR = [By.XPATH, "//div[@class='order-button']//div[@class='order-btn-rating']"]
     AVATAR_DRIVER_LOCATOR = [By.XPATH, "//div[@class='order-button']//img[@src='/static/media/bender.e90e5089.svg']"]
     DRIVER_NAME_LOCATOR = [By.XPATH, "//div[@class='order-btn-group']/div[2]"]
+
+class TaxiCostLocators:
+    TARIFF_COST_LOCATOR = [By.XPATH, "//div[@class='results-text']/div[1]"]
+    DETAIL_COST_LOCATOR = [By.XPATH, "//div[contains(@class,'order-details-content')]//div[contains(text(),'Стоимость')]"]
+
+class ForCheckingCancelingLocators:
+    WINDOW_LOCATOR = [By.XPATH, "//div[@class='order-body']"]

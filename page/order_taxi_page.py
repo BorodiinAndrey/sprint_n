@@ -1,11 +1,13 @@
+import re
 import allure
 from selenium.webdriver import ActionChains
 from data.order_taxi_page_data import TARIFF_NAMES_TEXT
 from locators.base_page_locators import CALL_TAXI_BUTTON_LOCATOR
 from locators.order_taxi_page_locators import TariffLocators, TariffDescriptionLocators, FieldsUnderTariffLocators, WaitingWindowLocators, \
-    OrderWindowLocators
+    OrderWindowLocators, TaxiCostLocators, ForCheckingCancelingLocators
 from page.base_page import BasePage
 from page.mixins.enter_waypoints import EnterWaypointsMixins
+from selenium.common.exceptions import TimeoutException
 
 
 class OrderTaxiPage(EnterWaypointsMixins, BasePage):
@@ -56,3 +58,28 @@ class OrderTaxiPage(EnterWaypointsMixins, BasePage):
         self.display_waiting_window()
         self.wait_for_element(OrderWindowLocators.NUMBER_LOCATOR)
         return self.check_displaying_of_element(locator)
+
+    @allure.step("Проверка что информации о стоимости такси совпадает")
+    def is_the_same_info_about_taxi_cost(self):
+        tariff_text = self.get_text(TaxiCostLocators.TARIFF_COST_LOCATOR)
+        self.click_to_call_taxi()
+        self.click_element(FieldsUnderTariffLocators.ENTER_NUMBER_AND_ORDER_TAXI_BUTTON_LOCATOR)
+        self.click_element(WaitingWindowLocators.DETAILS_BUTTON_LOCATOR)
+        detail_text = self.get_text(TaxiCostLocators.DETAIL_COST_LOCATOR)
+
+        tariff_amount = re.search(r"\d+", tariff_text).group()
+        details_amount = re.search(r"\d+", detail_text).group()
+
+        return tariff_amount == details_amount
+
+    @allure.step("Проверка что после нажатия 'Отмена' окно закрывается")
+    def is_window_closed_after_cancel(self):
+        self.click_to_call_taxi()
+        self.click_element(FieldsUnderTariffLocators.ENTER_NUMBER_AND_ORDER_TAXI_BUTTON_LOCATOR)
+        self.click_element(WaitingWindowLocators.CANCEL_BUTTON_LOCATOR)
+
+        try:
+            self.wait_not_for_element(ForCheckingCancelingLocators.WINDOW_LOCATOR)
+            return True
+        except TimeoutException:
+            return False
