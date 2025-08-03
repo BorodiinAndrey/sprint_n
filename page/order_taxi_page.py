@@ -32,3 +32,8 @@ class OrderTaxiPage(EnterWaypointsMixins, BasePage):
         ActionChains(self.driver).move_to_element(icon).perform()
         modal_window = self.wait_for_element(MODAL_WINDOW_LOCATOR)
         return description in modal_window.text
+
+    @allure.step("Проверка отображения поля")
+    def is_field_displaying(self, locator):
+        self.click_to_call_taxi()
+        return self.check_displaying_of_element(locator)
