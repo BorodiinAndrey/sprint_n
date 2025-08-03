@@ -1,6 +1,6 @@
 import allure
 import pytest
-from data.order_taxi_page_data import TARIFF_DESCRIPTION_PARAMS, FIELD_PARAMS
+from data.order_taxi_page_data import TARIFF_DESCRIPTION_PARAMS, FIELD_PARAMS, WAITING_WINDOW_PARAMS
 from page.order_taxi_page import OrderTaxiPage
 
 
@@ -29,3 +29,11 @@ class TestOrderTaxiPage:
 
         pages.enter_waypoints()
         assert pages.is_field_displaying(locator)
+
+    @allure.title("Проверка, что появляется окно ожидания машины")
+    @pytest.mark.parametrize("locator", WAITING_WINDOW_PARAMS)
+    def test_checking_waiting_window(self, driver, locator):
+        pages = OrderTaxiPage(driver)
+
+        pages.enter_waypoints()
+        pages.is_elements_in_waiting_window_displaying(locator)
