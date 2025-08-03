@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
 
+
 RESULT_TEXT_LOCATOR = [By.XPATH, "//div[@class='results-text']"]
 OPTIMUM_TAB_LOCATOR = [By.XPATH, "//div[text()='Оптимальный']"]
 YOUR_TAB_LOCATOR = [By.XPATH, "//div[text()='Свой']"]

@@ -1,6 +1,6 @@
 import pytest
-
 from locators.order_taxi_page_locators import TariffDescriptionLocators, FieldsUnderTariffLocators, WaitingWindowLocators, OrderWindowLocators
+
 
 TARIFF_NAMES_TEXT = ["Рабочий", "Сонный", "Отпускной", "Разговорчивый", "Утешительный", "Глянцевый"]
 WORK_TARIFF_DESCRIPTION = "Для деловых особ, которых отвлекают"
